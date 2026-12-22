@@ -78,7 +78,7 @@ h1 span + span { color: var(--green); text-shadow: 6px 6px 0 var(--green-deep); 
 .parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 .parts ul { display: grid; gap: 8px; }
 .part { width: 100%; text-align: left; background: none; padding: 10px 12px; }
-.part b { display: block; font: 400 34px/1 var(--pixel); color: var(--c); }
+.part b { display: flex; align-items: center; gap: 10px; font: 400 34px/1 var(--pixel); color: var(--c); }
 .part span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; }
 .part.on { background: var(--c); color: var(--bg); }
 .part.on b { color: var(--bg); }
@@ -88,11 +88,13 @@ h1 span + span { color: var(--green); text-shadow: 6px 6px 0 var(--green-deep); 
   position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; background: none;
   display: grid; place-items: center;
 }
-.pin i {
-  display: grid; place-items: center; width: var(--size); height: var(--size); background: var(--c); color: var(--bg);
-  font: 400 var(--size)/1 var(--pixel);
+/* The same round number marks a part on the photo and in the list. */
+.pin i, .part i {
+  flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%;
+  background: var(--c); color: var(--bg); font: 400 calc(var(--size) * .9)/1 var(--pixel);
 }
-.pin.on i { background: var(--bg); color: var(--c); }
+.part { --size: 30px; }
+.pin.on i, .part.on i { background: var(--bg); color: var(--c); }
 
 /* Effects */
 .sprites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-content: start; }

@@ -15,7 +15,7 @@
   ];
   const color = (i) => `--c:var(--${i < 4 ? "pink" : "green"})`;
   const item = ([name, text], i) =>
-    `<li><button type="button" class="part" data-part="${i}" style="${color(i)}"><b>${i + 1} ${name}</b><span>${text}</span></button></li>`;
+    `<li><button type="button" class="part" data-part="${i}" style="${color(i)}"><b><i>${i + 1}</i> ${name}</b><span>${text}</span></button></li>`;
   $("parts-left").innerHTML = parts.slice(0, 4).map(item).join("");
   $("parts-right").innerHTML = parts.slice(4).map((p, i) => item(p, i + 4)).join("");
   $("pins").innerHTML = parts
