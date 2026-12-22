@@ -95,9 +95,9 @@
         press($("thumbs"), n);
         if (n < 0) stage.classList.add("turned");
       });
+      model.show(current()); // keep the picture chosen while the model was loading
       slides.hidden = true;
       stage.hidden = false;
-      press($("thumbs"), 0);
     } catch (error) {
       console.warn("The 3D view could not start, so the photos stay.", error);
     }
