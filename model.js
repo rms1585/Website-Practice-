@@ -144,7 +144,7 @@ const rad = Math.PI / 180;
 // Same order as the small pictures: front right, front left, front, rear. [turn, tilt]
 const angles = [[32, 30], [-35, 27], [0, 0], [180, 38]];
 
-/** Draws the model into `box`. Calls `onAngle(n)` with the matching picture, or -1 after a free turn. */
+/** Draws the model into the `.view` inside `box`; dragging works anywhere on `box`. Calls `onAngle(n)` with the matching picture, or -1 after a free turn. */
 export async function start(box, onAngle) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -198,7 +198,7 @@ export async function start(box, onAngle) {
     // Step back when a long side points at the camera, so no corner leaves the frame.
     let far = distance;
     for (const x of [-46, 46]) {
-      for (const y of [-25, 32]) {
+      for (const y of [-28.5, 28.5]) {
         for (const z of [-18, 20]) {
           const flat = x * sa + z * ca;
           const [across, up, near] = [x * ca - z * sa, y * cb - flat * sb, flat * cb + y * sb];
@@ -206,24 +206,25 @@ export async function start(box, onAngle) {
         }
       }
     }
-    camera.position.set(sa * cb, sb, ca * cb).multiplyScalar(far).setY(sb * far - 3);
-    camera.lookAt(0, -3, 0); // leaves room for the hint below
+    camera.position.set(sa * cb, sb, ca * cb).multiplyScalar(far);
+    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
     if (pace < 1) redraw();
   };
   const redraw = () => { frame ||= requestAnimationFrame(draw); };
 
   const canvas = renderer.domElement;
-  box.append(canvas);
+  const view = box.querySelector(".view");
+  view.append(canvas);
   new ResizeObserver(() => {
-    const { clientWidth: w, clientHeight: h } = box;
+    const { clientWidth: w, clientHeight: h } = view;
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     distance = Math.max(88, 112 / camera.aspect) / 2 / Math.tan(12 * rad) + 20;
     redraw();
-  }).observe(box);
+  }).observe(view);
 
   const turnBy = (turn, tilt) => {
     goal.turn += turn;

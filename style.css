@@ -139,11 +139,22 @@ h1 span + span { color: var(--green); text-shadow: 6px 6px 0 var(--green-deep); 
 .steps li::before { content: counter(s); display: block; font: 400 48px/1 var(--pixel); }
 
 /* Gallery */
-.model { position: relative; height: clamp(320px, 52vw, 620px); background: var(--panel); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.model { padding-bottom: 28px; background: var(--panel); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .model.held { cursor: grabbing; }
 .model canvas { display: block; }
-.model p { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 400 26px/1 var(--pixel); color: var(--soft); pointer-events: none; transition: opacity .3s; }
-.model.turned p { opacity: 0; }
+.view { height: clamp(280px, 46vw, 540px); }
+.hint { width: min(320px, 74%); margin: 0 auto; text-align: center; font: 400 34px/1 var(--pixel); color: var(--green); }
+.hint svg { display: block; width: 100%; overflow: visible; }
+.track { fill: none; stroke: var(--pink); stroke-width: 4; stroke-dasharray: 4 6; }
+.tip { fill: var(--green); }
+.runner { fill: var(--green); offset-path: path("M22 14C60 52 260 52 298 14"); offset-rotate: 0deg; offset-distance: 50%; animation: run 2.6s ease-in-out infinite alternate; }
+.model.turned .runner { animation: none; }
+@keyframes run { from { offset-distance: 12%; } to { offset-distance: 88%; } }
+.touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .mouse { display: none; }
+  .touch { display: inline; }
+}
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--panel); scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
 .slides img { flex: 0 0 100%; width: 100%; height: clamp(280px, 52vw, 620px); object-fit: contain; padding: clamp(20px, 4vw, 48px); scroll-snap-align: center; }
@@ -176,7 +187,7 @@ footer .logo { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bob, .sprites img { animation: none !important; }
+  .bob, .sprites img, .runner { animation: none !important; }
 }
 .nb { white-space: nowrap; }
 

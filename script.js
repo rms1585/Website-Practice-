@@ -90,7 +90,7 @@
     if (!entry.isIntersecting) return;
     watcher.disconnect();
     try {
-      const { start } = await import("./model.js?v=5");
+      const { start } = await import("./model.js?v=7");
       model = await start(stage, (n) => {
         press($("thumbs"), n);
         if (n < 0) stage.classList.add("turned");
