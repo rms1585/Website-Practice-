@@ -69,13 +69,14 @@
     box.innerHTML = Array.from({ length: 30 }, (_, i) => `<i${i > 24 ? ' class="bass"' : ""}></i>`).join("");
   });
 
-  // Gallery
+  // Gallery: photos first, then the 3D model takes over once it has loaded.
+  let model = null;
   const slides = $("slides");
   const photos = [...slides.children];
   const go = (n) => slides.scrollTo({ left: n * slides.clientWidth });
   const current = () => Math.round(slides.scrollLeft / slides.clientWidth);
   $("thumbs").innerHTML = photos.map((p) => `<button type="button"><img src="${p.getAttribute("src")}" alt="${p.alt}"></button>`).join("");
-  [...$("thumbs").children].forEach((b, i) => b.addEventListener("click", () => go(i)));
+  [...$("thumbs").children].forEach((b, i) => b.addEventListener("click", () => (model ? model.show(i) : go(i))));
   slides.addEventListener("scroll", () => press($("thumbs"), current()));
   slides.addEventListener("keydown", (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -84,4 +85,21 @@
     go(Math.min(photos.length - 1, Math.max(0, current() + step)));
   });
   press($("thumbs"), 0);
+  const stage = $("model");
+  new IntersectionObserver(async ([entry], watcher) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    try {
+      const { start } = await import("./model.js?v=5");
+      model = await start(stage, (n) => {
+        press($("thumbs"), n);
+        if (n < 0) stage.classList.add("turned");
+      });
+      slides.hidden = true;
+      stage.hidden = false;
+      press($("thumbs"), 0);
+    } catch (error) {
+      console.warn("The 3D view could not start, so the photos stay.", error);
+    }
+  }, { rootMargin: "600px" }).observe($("gallery"));
 }

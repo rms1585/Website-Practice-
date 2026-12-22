@@ -139,6 +139,11 @@ h1 span + span { color: var(--green); text-shadow: 6px 6px 0 var(--green-deep); 
 .steps li::before { content: counter(s); display: block; font: 400 48px/1 var(--pixel); }
 
 /* Gallery */
+.model { position: relative; height: clamp(320px, 52vw, 620px); background: var(--panel); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.model.held { cursor: grabbing; }
+.model canvas { display: block; }
+.model p { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 400 26px/1 var(--pixel); color: var(--soft); pointer-events: none; transition: opacity .3s; }
+.model.turned p { opacity: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--panel); scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
 .slides img { flex: 0 0 100%; width: 100%; height: clamp(280px, 52vw, 620px); object-fit: contain; padding: clamp(20px, 4vw, 48px); scroll-snap-align: center; }
