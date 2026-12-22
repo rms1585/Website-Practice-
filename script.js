@@ -1,25 +1,33 @@
 {
   const $ = (id) => document.getElementById(id);
 
-  // Product breakdown: x and y are percentages of the photo.
+  // Product breakdown. Each part has two points: where its number sits (beside the
+  // device, never on it) and where its line ends. Both are in pixels of the photo,
+  // which sits 130 below the top of a 1040 x 910 frame.
   const parts = [
-    ["Headphones", "3.5mm stereo, drives 16Ω headphones", 17.2, 24.7],
-    ["Output", "6.35mm TS mono, 100Ω", 29.6, 19.6],
-    ["Input", "6.35mm TS mono, 1MΩ, with its own gain", 45.4, 14.9],
-    ["Display", "320×240, with themes you can swap", 48.7, 57.5],
-    ["USB-C", "Charging, data and driverless recording", 63.1, 12.5],
-    ["Power", "1300mAh battery, about 9-10 hours", 75.3, 7.5],
-    ["Master", "Upper knob", 93, 27],
-    ["Selector", "Lower knob", 90.8, 61.4],
+    ["Headphones", "3.5mm stereo, drives 16Ω headphones", [112, 58], [152, 178]],
+    ["Output", "6.35mm TS mono, 100Ω", [246, 24], [262, 134]],
+    ["Input", "6.35mm TS mono, 1MΩ, with its own gain", [398, -12], [411, 100]],
+    ["Display", "320×240, with themes you can swap", [620, 716], [566, 578]],
+    ["USB-C", "Charging, data and driverless recording", [556, -48], [592, 84]],
+    ["Power", "1300mAh battery, about 9-10 hours", [694, -76], [681, 46]],
+    ["Master", "Upper knob", [986, 205], [896, 205]],
+    ["Selector", "Lower knob", [986, 455], [874, 455]],
   ];
   const color = (i) => `--c:var(--${i < 4 ? "pink" : "green"})`;
   const item = ([name, text], i) =>
     `<li><button type="button" class="part" data-part="${i}" style="${color(i)}"><b>${i + 1} ${name}</b><span>${text}</span></button></li>`;
   $("parts-left").innerHTML = parts.slice(0, 4).map(item).join("");
   $("parts-right").innerHTML = parts.slice(4).map((p, i) => item(p, i + 4)).join("");
+  $("lines").innerHTML = parts
+    .map(([, , from, to], i) => {
+      const line = `<path d="M${from} L${to}"/>`;
+      return `<g data-part="${i}" style="${color(i)}">${line}${line}<rect x="${to[0] - 6}" y="${to[1] - 6}" width="12" height="12"/></g>`;
+    })
+    .join("");
   $("pins").innerHTML = parts
-    .map(([name, , x, y], i) =>
-      `<button type="button" class="pin" data-part="${i}" aria-label="${name}" style="${color(i)};left:${x}%;top:${y}%"><i>${i + 1}</i></button>`)
+    .map(([name, , [x, y]], i) =>
+      `<button type="button" class="pin" data-part="${i}" aria-label="${name}" style="${color(i)};left:${(x / 1040) * 100}%;top:${((y + 130) / 910) * 100}%"><i>${i + 1}</i></button>`)
     .join("");
   const partButtons = document.querySelectorAll("[data-part]");
   const showPart = (n) => partButtons.forEach((b) => b.classList.toggle("on", b.dataset.part === n));
